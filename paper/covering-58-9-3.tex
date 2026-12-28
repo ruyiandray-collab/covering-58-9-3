@@ -1,0 +1,191 @@
+% Compile with XeLaTeX or Tectonic. No external figures or bibliography needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{16263B}
+\definecolor{accent}{HTML}{085B63}
+\definecolor{rulegray}{HTML}{AEBFBE}
+\newcommand{\credit}{Rui}
+\hypersetup{pdftitle={A lower bound for C(58,9,3)},pdfauthor={\credit},
+ pdfsubject={Triple coverings by nine-element blocks},colorlinks=true,
+ linkcolor=accent,urlcolor=accent,citecolor=accent}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par\addvspace{6pt}{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\head}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Cthree}[1]{\binom{#1}{3}}
+\makeatletter
+\def\ps@note{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily\color{accent}COMBINATORIAL DESIGNS\hfil\color{ink}TRIPLE COVERINGS\quad / \quad 58, 9, 3}\vskip4pt{\color{rulegray}\hrule height0.55pt}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\small\sffamily\color{ink}\credit\hfill Research note\quad / \quad 28 December 2026\hfill\thepage}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} A lower bound for \(C(58,9,3)\)\par}
+{\sffamily\color{accent}\credit\hfill Version 1.0\quad\textbar\quad Not peer reviewed\par}
+\medskip
+\head{Theorem.} A family of nine-element subsets covering every triple of a 58-element set contains at least \textbf{380 blocks}. This holds even if a block may occur more than once, with each occurrence counted. We do not establish attainability.
+
+\head{Idea.} A covering with 379 blocks would have a point whose link is a projective plane. Counting noncollinear triples leaves a surplus of only 14. Distributing this surplus selects a second point at which cross-group pairs are covered exactly once. The resulting incidence matrix would have 51 columns and rank at least 52.
+
+\sect{1\quad The plane in a point link}
+
+Write \(b\) for the number of blocks and \(d_x\) for the number through a point \(x\). Delete \(x\) from these blocks. The resulting \emph{link} covers all pairs on the other 57 points by sets of size eight. Thus \(d_x\ge\binom{57}{2}/\binom{8}{2}=57\). At equality each pair appears once. Each point lies on eight lines, and the eight points of any line account for all \(8\cdot7=56\) other lines meeting it. This is a projective plane of order seven. We call \(x\) \emph{regular} in this case. Every triple containing a regular point is covered exactly once.
+
+\head{Deletion lemma.} If \(d_x=58\), the link contains 57 actual occurrences forming a plane. We include the argument of F\"uredi and Sane~[2,3] specialized to these parameters.
+
+If a link block is repeated, delete one copy. Otherwise, each link point has degree at least eight, with total excess \(58\cdot8-57\cdot8=8\). Let \(H\) be the set of link points of degree greater than eight. Then \(|H|\le8\). Every pair touching an ordinary point outside \(H\) occurs exactly once.
+
+Some link block \(C\) avoids \(H\). Indeed, otherwise the eight blocks through any ordinary point meet \(H\) in disjoint nonempty sets. Thus \(|H|=8\), and each block touching an ordinary point contains exactly one point of \(H\). There would be \(49\cdot8/7=56\) such blocks by counting pairs across the two parts. The other two would both equal \(H\).
+
+Exactly 56 other blocks meet \(C\). The one disjoint block cannot contain an ordinary point, since the eight blocks through any such point outside \(C\) must all meet \(C\). The disjoint block is therefore \(H\), and each of its points has degree nine.
+
+For \(u\in H\), the eight blocks through \(u\) other than \(H\) must reach all 49 ordinary points. Some block \(X\) contains \(u\) and seven ordinary points. Each other block meets \(X\) at most once, and the intersection count is \(8+7\cdot7=57\), so all meet it. Of the nine blocks through \(v\in H\setminus\{u\}\), seven meet \(X\) at ordinary points and two at \(u\). All pairs within \(H\) survive deletion of \(H\), as required.
+
+\newpage
+\sect{2\quad How many triples can a block contribute?}
+
+For nine selected points \(A\) in any plane of order seven, let \(t(A)\) count the collinear triples in \(A\). We first show
+\[
+ t(A)\ge3.
+\]
+A line containing four selected points already gives four triples. Otherwise \(t=t(A)\) is the number of trisecants. Each selected point lies on equally many tangents and trisecants, since the eight lines through it partition the eight other selected points. There are \(3t\) tangents in total.
+
+An odd secant meets \(A\) in an odd number of points. Each of the 48 exterior points is on an odd number of odd secants because its pencil of lines partitions the nine selected points. Each tangent has seven exterior points and each trisecant has five. Counting exterior incidences gives \(26t\ge48\), so \(t\ge2\).
+
+If \(t=2\), pick a selected point on just one of the two trisecants. It has one tangent. The six odd secants avoiding this point meet that tangent outside \(A\). An intersection on \(d\) odd secants accounts for \(d-1\) of those six lines. But the total exterior incidence excess over one per point is only \(52-48=4\). This proves the claim.
+
+\head{Capacity.} For a point of degree 57 or 58, select the 57 blocks giving the plane in its link. They leave
+\[
+ N=\Cthree{57}-57\Cthree{8}=26\,068
+\]
+noncollinear triples uncovered. Each block avoiding the point covers at most \(\Cthree{9}-3=81\) of these triples. A possible extra block through the point covers at most \(\Cthree{8}=56\). These facts give three bounds.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Hypothesis & Lower bound for \(b\) & Value\\
+\midrule
+Some point has degree 57 & \(57+\lceil N/81\rceil\) & 379\\
+Some point has degree 58 & \(58+\lceil(N-56)/81\rceil\) & 380\\
+Every degree is at least 59 & \(\lceil58\cdot59/9\rceil\) & 381\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two statements apply separately even when both degrees occur. It remains to rule out \(b=379\).
+
+\head{Comparison.} Gardiner~[1, \S6] states 375, using a guaranteed loss of two triples per block. In the plane of order seven, the loss of three also follows from the classification~[4,5] and Theorem~6 of Balister et al.~[6]. By duality their theorem gives at least twelve odd secants, whereas at most two collinear triples would give at most eight odd secants. We use 379 as the stronger comparison. Sections 3--5 address the equality case.
+
+\newpage
+\sect{3\quad How many points are regular?}
+
+Suppose \(b=379\). No point has degree 58. The total degree excess above 57 is
+\[
+ \sum_x (d_x-57)=9\cdot379-58\cdot57=105.
+\]
+Each nonregular point contributes at least two. Thus the number \(r\) of regular points is at least six.
+
+For each regular point \(x\), write \(\Pi_x\) for its plane and \(t_x\) for the collinear triple count there. Let \(m_T\) denote the number of occurrences of a triple \(T\) in the original family. Define the nonnegative integers
+\[
+ S_x=\sum_{A\,:\,x\notin A}\bigl(t_x(A)-3\bigr),\qquad
+ U_x=\sum_{T\text{ noncollinear in }\Pi_x}(m_T-1).
+\]
+The \(322\) blocks avoiding \(x\) account for all occurrences of those noncollinear triples. Thus \(322\cdot81-S_x=N+U_x\), or
+\begin{equation}
+ S_x+U_x=14. \label{surplus}
+\end{equation}
+
+\head{A geometric constraint.} We use the known uniqueness of the projective plane of order seven~[4,5] here. In \(\mathrm{PG}(2,7)\), at most two of nine selected points can lie on no collinear triple of the set. This is the dual of the Bichara--Korchm\'aros lemma in [6, Lemma 7]. For a direct argument, suppose there were three such points. They are noncollinear, so make them the coordinate vertices. None of the remaining points lies on a coordinate side. Write them as \((a_i,b_i,1)\) for \(1\le i\le6\). Viewed from the three vertices, the lists \(a_i\), \(b_i\) and \(a_i/b_i\) must each have distinct entries. Each list therefore enumerates all six nonzero elements of the field and has product \(6!\equiv-1\pmod7\). But the product of the ratios is \(1\).
+
+Take a block \(B\) containing any three regular points. If a regular \(x\) were outside \(B\), none of those three points could participate in a collinear triple of \(B\) in \(\Pi_x\). Such a triple would occur again in a block through \(x\). This contradicts the geometric constraint, so \(B\) contains every regular point and \(r\le9\).
+
+Suppose \(r=9\). Each other block meeting \(B\) meets it in exactly two points, by intersecting the corresponding lines in the link of one common regular point. A repeated triple \(T\) contains no regular point. The blocks through it use disjoint sets of regular points, since sharing one would repeat a triple through that point. Thus they meet an even number of the nine regular points in total and miss at least one, say \(x\). Consequently \(T\) is noncollinear in \(\Pi_x\), for otherwise a block through \(x\) would contain it. Summing over the repeated triples gives the contradiction
+\[
+ 980=379\Cthree{9}-\Cthree{58}=\sum_T(m_T-1)
+ \le\sum_{x\text{ regular}}U_x\le9\cdot14=126.
+\]
+Thus \(r\le8\). Write \(f\) for the number of points of degree 59. Every other nonregular point has degree at least 60. Hence \(105\ge2f+3(58-r-f)\), giving
+\begin{equation}
+ f\ge3(58-r)-105\ge45. \label{pool}
+\end{equation}
+
+\newpage
+\sect{4\quad Choosing a second point}
+
+Fix a regular \(x\). For \(z\ne x\), let \(s_z\) be the part of \(S_x\) contributed by blocks containing \(z\), and \(u_z\) the part of \(U_x\) contributed by triples containing \(z\). Counting the points of each block and triple in~\eqref{surplus} gives
+\[
+ \sum_{z\ne x}(s_z+3u_z)=9S_x+9U_x=126.
+\]
+By~\eqref{pool}, \(3f\ge135>126\), so some point \(z\) of degree 59 has \(s_z+3u_z\le2\). In particular, \(s_z\le2\) and \(u_z=0\). Every noncollinear triple containing \(z\) is therefore covered exactly once.
+
+Remove \(z\) from the eight lines through it in \(\Pi_x\). The remaining 56 points split into eight groups of seven. Exactly eight original blocks contain both \(x\) and \(z\). Removing \(z\) from the \(59-8=51\) blocks through \(z\) avoiding \(x\) gives 51 sets of size eight, which we call columns. Points in distinct groups occur together in exactly one column, since their triple with \(z\) is noncollinear.
+
+Write the number of original blocks containing the pair \(zp\) as \(8+e_p\). Covering all 56 possible third points gives \(e_p\ge0\). Exactly one of these blocks contains \(x\), so \(p\) occurs in \(7+e_p\) columns. Counting column entries yields
+\[
+ \sum_p e_p=51\cdot8-56\cdot7=16.
+\]
+In the columns containing \(p\), all 49 points outside its group occur alongside \(p\) exactly once each. This leaves \(7(7+e_p)-49=7e_p\) positions for other points of its own group.
+
+A corresponding original block \(A\) meeting the line \(zp\) in \(m\) points supplies \(m-2\) such positions. For \(m\ge4\),
+\[
+ t_x(A)-3\ \ge\ \Cthree{m}-3\ \ge\ m-3.
+\]
+Thus for all \(m\ge2\) the contribution is at most \(1+(t_x(A)-3)\). Summing over the columns containing \(p\), using the nonnegativity of each term of \(s_z\), gives
+\[
+ 7e_p\le 7+e_p+s_z\le9+e_p.
+\]
+Each \(e_p\) is zero or one. Exactly 16 points have value one, in at least three groups.
+
+\sect{5\quad The rank obstruction}
+
+Let \(M\) be the real \(56\times51\) incidence matrix of points against columns. Consider a row relation \(M^{\mathsf T}w=0\). Denote the sum of the coefficients in group \(i\) by \(a_i\), and their total by \(a\). For \(p\) in group \(i\), add all column equations containing \(p\). Cross-group pairs occur once, so
+\begin{equation}
+ (7+e_p)w_p+\sum_{\substack{q\ne p\\q\text{ in group }i}}c_{pq}w_q=a_i-a, \label{row}
+\end{equation}
+where \(c_{pq}\) counts the columns shared by \(p\) and \(q\). The counts are symmetric and nonnegative, and their sum over the displayed indices is \(7e_p\).
+
+\newpage
+For \(e_p=0\), equation~\eqref{row} gives \(w_p=(a_i-a)/7\). By symmetry these points do not enter the remaining equations in the group. On the points with \(e_p=1\), the diagonal is eight and the sum of the off-diagonal entries in each row is seven. The constant vector with entries \((a_i-a)/15\) solves this system. It is unique, since the largest absolute entry \(m\) of a difference of solutions would satisfy \(8m\le7m\).
+
+Let \(h_i\) count the points of group \(i\) with \(e_p=1\). Summing the coefficients within the group gives
+\[
+ a_i=\theta_i(a_i-a),\qquad
+ \theta_i=\frac{7-h_i}{7}+\frac{h_i}{15}.
+\]
+If any \(h_i=0\), its equation forces \(a=0\). Otherwise \(0<\theta_i<1\) for every group. A nonzero \(a\) would make all the \(a_i\) have the opposite sign, impossible since they sum to \(a\). Thus \(a=0\), and \(a_i=0\) whenever \(h_i>0\).
+
+At most five groups have \(h_i=0\). Their sums add to zero and determine every coefficient. The space of row relations therefore has dimension at most four. But
+\[
+ 52\le\operatorname{rank}(M)\le51,
+\]
+a contradiction. This excludes 379 blocks and proves \(C(58,9,3)\ge380\). \hfill\(\square\)
+
+\sect{Scope and reproducibility}
+
+The \href{https://github.com/ruyiandray-collab/covering-58-9-3}{accompanying repository} includes a second rank argument in Chinese and two standard-library Python checks. These programs test the arithmetic, the local witness and the reduced systems for all 120 unordered profiles in the relaxed calculation. They do not reprove the classification of planes of order seven or formally verify the whole argument.
+
+OpenAI Codex developed the argument, drafted the text and wrote both sets of checks. The same agent performed the consistency review. This note has not undergone independent peer review. No claim of priority is made.
+
+\sect{References}
+{\small
+\setlength{\parskip}{4pt}
+\newcommand{\source}[2]{\par\hangindent=1.8em\hangafter=1\makebox[1.8em][l]{[#1]}#2\par}
+\source{1}{R. Gardiner. \href{https://github.com/renidrag/covering/blob/main/coverings/q2-plus-q-plus-2-q-plus-2-3/proof.md}{Lower bounds for \(C(q^2+q+2,q+2,3)\), odd \(q\ge3\)}. Covering number solutions, \S6, 2026.}
+\source{2}{Z. F\"uredi. \href{https://doi.org/10.1016/0012-365X(89)90143-X}{A projective plane is an outstanding 2-cover}. \emph{Discrete Mathematics} 74 (1989), 321--324.}
+\source{3}{S. S. Sane. \href{https://combinatorialpress.com/article/jcmcc/Volume\%2009/vol-009-paper\%2025.pdf}{On affine and projective failed designs}. \emph{JCMCC} 9 (1991), 209--219, Theorem 3.1.}
+\source{4}{G. E. Moorhouse. \href{https://ericmoorhouse.org/pub/planes/}{Projective planes of small order}. Completeness statement and entry for order seven.}
+\source{5}{A. Akp{\i}nar. \href{https://dergipark.org.tr/tr/download/article-file/83323}{On some projective planes of finite order}. \emph{G.U. Journal of Science} 18 (2005), 315--325, \S4.}
+\source{6}{P. Balister, B. Bollob\'as, Z. F\"uredi and J. Thompson. \href{https://arxiv.org/abs/1303.4117}{Minimal symmetric differences of lines in projective planes}. arXiv:1303.4117 (2013), Theorem 6 and Lemma 7.}
+}
+\end{document}

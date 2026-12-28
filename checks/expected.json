@@ -1,0 +1,208 @@
+{
+  "geometry": {
+    "methods": [
+      {
+        "method": "parity",
+        "floor": 2,
+        "excluded": [
+          0,
+          1
+        ],
+        "exterior_incidence": [
+          0,
+          26,
+          52,
+          78
+        ],
+        "reason": {
+          "0": {
+            "missing": 48
+          },
+          "1": {
+            "missing": 22
+          }
+        },
+        "bound": 375
+      },
+      {
+        "method": "tangent",
+        "floor": 3,
+        "excluded": [
+          0,
+          1,
+          2
+        ],
+        "exterior_incidence": [
+          0,
+          26,
+          52,
+          78
+        ],
+        "reason": {
+          "0": {
+            "missing": 48
+          },
+          "1": {
+            "missing": 22
+          },
+          "2": {
+            "exterior_excess": 4,
+            "needed_on_tangent": 6
+          }
+        },
+        "bound": 379
+      },
+      {
+        "method": "pairs",
+        "floor": 3,
+        "excluded": [
+          0,
+          1,
+          2
+        ],
+        "exterior_incidence": [
+          0,
+          26,
+          52,
+          78
+        ],
+        "reason": {
+          "0": {
+            "missing": 48
+          },
+          "1": {
+            "missing": 22
+          },
+          "2": {
+            "inside": 10,
+            "outside": 10,
+            "needed": 28
+          }
+        },
+        "bound": 379
+      }
+    ],
+    "selected": "tangent",
+    "witness": [
+      0,
+      8,
+      18,
+      23,
+      30,
+      39,
+      43,
+      49,
+      56
+    ]
+  },
+  "counting": {
+    "case": [
+      58,
+      9,
+      3
+    ],
+    "raw": 375,
+    "demand": 26068,
+    "capacity": 81,
+    "branches": [
+      379,
+      380,
+      381
+    ],
+    "floor": 380,
+    "exclusion_379": {
+      "spare": 14,
+      "degree_excess": 105,
+      "triple_excess": 980,
+      "regular_range": [
+        6,
+        8
+      ],
+      "degree59_lower": {
+        "6": 51,
+        "7": 48,
+        "8": 45
+      },
+      "total_charge": 126,
+      "selected_charge_max": 2,
+      "pair_excess_2_price": 5,
+      "high_vertices": 16,
+      "minimum_active": 3,
+      "group_factors": [
+        "1",
+        "97/105",
+        "89/105",
+        "27/35",
+        "73/105",
+        "13/21",
+        "19/35",
+        "7/15"
+      ],
+      "kernel_max": 4,
+      "rank_min": 52,
+      "columns": 51
+    }
+  },
+  "elimination": {
+    "case": [
+      58,
+      9,
+      3
+    ],
+    "old_floor": 375,
+    "branch_minima": [
+      379,
+      380,
+      381
+    ],
+    "floor": 380,
+    "odd_count_cap": 20,
+    "fail_closed": 10,
+    "further_test": {
+      "permutations": 720,
+      "max_distinct_ratios": 5,
+      "even_masks": 256,
+      "min_degree_59": {
+        "6": 51,
+        "7": 48,
+        "8": 45,
+        "9": 42
+      },
+      "price_at_e2": 5,
+      "spoiled_by_U": [
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        42
+      ],
+      "pool": 45,
+      "relaxed_profiles": 120,
+      "even_profiles": 10,
+      "largest_kernel": 4,
+      "minimum_required_kernel": 5,
+      "nullities_even": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

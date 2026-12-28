@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this unreviewed research note using the versioned source."
+type: software
+title: "A lower bound for C(58,9,3) — research note and verification code"
+authors:
+  - name: "Rui"
+version: "1.0.0"
+date-released: 2026-12-28
+repository-code: "https://github.com/ruyiandray-collab/covering-58-9-3"
+url: "https://github.com/ruyiandray-collab/covering-58-9-3/tree/v1.0.0"
+abstract: "The note rules out 379 blocks of size nine covering the triples of a 58-element set. It includes two arithmetic checks and does not establish attainability at 380."
+keywords:
+  - covering designs
+  - finite geometry
+  - incidence matrices
